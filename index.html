@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMS UI Kit - Panel de Pruebas</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos exclusivos para la maquetación de la página de prueba */
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section { margin-bottom: 3rem; background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .section-title { margin-bottom: 1.5rem; color: #475569; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.5rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .flex-gap { display: flex; gap: 1rem; flex-wrap: wrap; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header style="margin-bottom: 3rem; text-align: center;">
+            <h1 style="font-size: 2.5rem; color: #1e293b;">Incident Management System (IMS)</h1>
+            <p style="color: #64748b;">UI Kit Corporativo - Componentes de Interfaz Puros con CSS3</p>
+        </header>
+
+        <section class="section">
+            <h2 class="section-title">1. Alertas del Sistema</h2>
+            <div class="ims-alert ims-alert-critical">
+                <strong>[CRÍTICO]:</strong> El servidor de Base de Datos principal no responde.
+            </div>
+            <div class="ims-alert ims-alert-warning">
+                <strong>[ADVERTENCIA]:</strong> Uso de memoria RAM superior al 85% en Nodo B.
+            </div>
+            <div class="ims-alert ims-alert-success">
+                <strong>[RESUELTO]:</strong> El certificado SSL ha sido renovado exitosamente.
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">2. Botones de Acción</h2>
+            <div class="flex-gap">
+                <button class="ims-btn ims-btn-primary">Reportar Incidente</button>
+                <button class="ims-btn ims-btn-secondary">Cancelar</button>
+                <button class="ims-btn ims-btn-primary" disabled>Guardando cambios...</button>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">3. Componentes de Formulario</h2>
+            <form onsubmit="event.preventDefault();">
+                <div class="ims-form-group">
+                    <label class="ims-label" for="txt-titulo">Título del Incidente</label>
+                    <input class="ims-input" type="text" id="txt-titulo" placeholder="Ej. Caída del servicio de pasarela de pagos">
+                </div>
+                <div class="ims-form-group">
+                    <label class="ims-label" for="slc-prioridad">Prioridad Asignada</label>
+                    <select class="ims-select" id="slc-prioridad">
+                        <option value="baja">Baja</option>
+                        <option value="media">Media</option>
+                        <option value="alta">Alta / Crítica</option>
+                    </select>
+                </div>
+            </form>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">4. Tarjetas de Incidentes Activos</h2>
+            <div class="grid-3">
+                
+                <div class="ims-card is-critical">
+                    <div class="ims-card-header">
+                        <span class="ims-badge">Ticket #1024</span>
+                        <span style="color: var(--ims-critical); font-weight: bold;">!!!</span>
+                    </div>
+                    <div class="ims-card-body">
+                        <h3 style="margin-bottom: 0.5rem;">Fallo total API Gateway</h3>
+                        <p style="color: var(--ims-text-muted); font-size: 0.9rem;">Los clientes externos no pueden autenticarse en el sistema.</p>
+                        <p style="font-size: 0.8rem; font-weight: bold;">Asignado a: Equipo DevOps</p>
+                    </div>
+                </div>
+
+                <div class="ims-card is-warning">
+                    <div class="ims-card-header">
+                        <span class="ims-badge">Ticket #1023</span>
+                        <span style="color: var(--ims-warning); font-weight: bold;">!</span>
+                    </div>
+                    <div class="ims-card-body">
+                        <h3 style="margin-bottom: 0.5rem;">Latencia alta en BD</h3>
+                        <p style="color: var(--ims-text-muted); font-size: 0.9rem;">Consultas de reportes toman más de 5 segundos en responder.</p>
+                        <p style="font-size: 0.8rem; font-weight: bold;">Asignado a: DBA Team</p>
+                    </div>
+                </div>
+
+                <div class="ims-card is-resolved">
+                    <div class="ims-card-header">
+                        <span class="ims-badge">Ticket #1019</span>
+                        <span style="color: var(--ims-resolved); font-weight: bold;">✓</span>
+                    </div>
+                    <div class="ims-card-body">
+                        <h3 style="margin-bottom: 0.5rem;">Error de login en App</h3>
+                        <p style="color: var(--ims-text-muted); font-size: 0.9rem;">Se corrigió el token expirado en la aplicación móvil.</p>
+                        <p style="font-size: 0.8rem; font-weight: bold;">Resuelto por: Soporte L2</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,204 @@
+/* ==========================================================================
+   1. VARIABLES GLOBALES Y CONFIGURACIÓN (:root)
+   ========================================================================== */
+:root {
+    /* Paleta de Colores Corporativa (Gestión de Incidentes) */
+    --ims-bg-main: #f8fafc;
+    --ims-bg-surface: #ffffff;
+    --ims-text-main: #1e293b;
+    --ims-text-muted: #64748b;
+    
+    /* Colores de Estado (Semánticos) */
+    --ims-primary: #4f46e5;       /* Azul/Indigo institucional */
+    --ims-primary-hover: #4338ca;
+    
+    --ims-critical: #ef4444;      /* Rojo - Incidentes Críticos */
+    --ims-critical-light: #fee2e2;
+    
+    --ims-warning: #f59e0b;       /* Ámbar - En Progreso / Alerta */
+    --ims-warning-light: #fef3c7;
+    
+    --ims-resolved: #10b981;      /* Verde - Resuelto / Estable */
+    --ims-resolved-light: #d1fae5;
+    
+    --ims-info: #0ea5e9;          /* Celeste - Nuevo / Info */
+    --ims-info-light: #e0f2fe;
+
+    /* Tipografía y Bordes */
+    --ims-font: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --ims-radius: 8px;
+    --ims-transition: all 0.25s ease;
+    --ims-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* ==========================================================================
+   2. RESET Y MODELO DE CAJAS (Estricto)
+   ========================================================================== */
+*, 
+*::before, 
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--ims-font);
+    background-color: var(--ims-bg-main);
+    color: var(--ims-text-main);
+    line-height: 1.6;
+    padding: 40px 20px;
+}
+
+/* ==========================================================================
+   3. COMPONENTE: BOTONES
+   ========================================================================== */
+.ims-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: var(--ims-radius);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: var(--ims-transition);
+    text-decoration: none;
+}
+
+/* Selectores basados en clases de estado */
+.ims-btn-primary {
+    background-color: var(--ims-primary);
+    color: white;
+}
+.ims-btn-primary:hover { background-color: var(--ims-primary-hover); }
+
+.ims-btn-secondary {
+    background-color: transparent;
+    border-color: var(--ims-text-muted);
+    color: var(--ims-text-main);
+}
+.ims-btn-secondary:hover {
+    background-color: #e2e8f0;
+}
+
+/* Selector avanzado: Pseudoclase :disabled combinada */
+.ims-btn:disabled,
+.ims-btn[disabled] {
+    background-color: #cbd5e1 !important;
+    color: #94a3b8 !important;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Efecto activo general */
+.ims-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+/* ==========================================================================
+   4. COMPONENTE: FORMULARIOS
+   ========================================================================== */
+.ims-form-group {
+    margin-bottom: 1.5rem;
+}
+
+.ims-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ims-text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Selector avanzado de atributos para inputs */
+.ims-input,
+.ims-select,
+.ims-textarea {
+    width: 100%;
+    padding: 0.75rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--ims-radius);
+    background-color: var(--ims-bg-surface);
+    color: var(--ims-text-main);
+    transition: var(--ims-transition);
+}
+
+/* Selector de pseudoclase :focus combinado con cambio de borde */
+.ims-input:focus,
+.ims-select:focus,
+.ims-textarea:focus {
+    outline: none;
+    border-color: var(--ims-primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* ==========================================================================
+   5. COMPONENTE: TARJETAS (CARDS)
+   ========================================================================== */
+.ims-card {
+    background-color: var(--ims-bg-surface);
+    border-radius: var(--ims-radius);
+    box-shadow: var(--ims-shadow);
+    padding: 1.5rem;
+    border-left: 5px solid var(--ims-text-muted); /* Por defecto */
+    transition: var(--ims-transition);
+}
+
+.ims-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Combinación de selectores para bordes dinámicos de tarjetas según criticidad */
+.ims-card.is-critical { border-left-color: var(--ims-critical); }
+.ims-card.is-warning  { border-left-color: var(--ims-warning); }
+.ims-card.is-resolved { border-left-color: var(--ims-resolved); }
+
+.ims-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+/* Selector hermano adyacente para separar párrafos internos */
+.ims-card-body p + p {
+    margin-top: 0.75rem;
+}
+
+/* Badge de estado dentro de la tarjeta */
+.ims-badge {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 50px;
+    text-transform: uppercase;
+}
+.is-critical .ims-badge { background-color: var(--ims-critical-light); color: var(--ims-critical); }
+.is-warning .ims-badge  { background-color: var(--ims-warning-light); color: var(--ims-warning); }
+.is-resolved .ims-badge { background-color: var(--ims-resolved-light); color: var(--ims-resolved); }
+
+/* ==========================================================================
+   6. COMPONENTE: ALERTAS (ALERTS)
+   ========================================================================== */
+.ims-alert {
+    padding: 1rem 1.25rem;
+    border-radius: var(--ims-radius);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+/* Selectores usando el atributo personalizado data-* o clases limpias */
+.ims-alert-critical { background-color: var(--ims-critical-light); color: var(--ims-critical); border: 1px solid rgba(239, 68, 68, 0.2); }
+.ims-alert-warning  { background-color: var(--ims-warning-light); color: var(--ims-warning); border: 1px solid rgba(245, 158, 11, 0.2); }
+.ims-alert-success  { background-color: var(--ims-resolved-light); color: var(--ims-resolved); border: 1px solid rgba(16, 185, 129, 0.2); }
